@@ -38,6 +38,62 @@ Nothing that matters exists only on the webmaster's computer. The code is on Git
 Script lives in the sheet, and the deploy hook's address is in the Apps Script's **Script
 properties** (`DEPLOY_HOOK_URL`) and in Cloudflare.
 
+## Getting set up on a new computer
+
+A new webmaster does this once, after accepting the GitHub invitation (step 1 of the hand-over
+below). An AI coding assistant can type these commands for them.
+
+1. **Install three free tools:** [Git](https://git-scm.com/downloads),
+   [Node.js](https://nodejs.org) version 24 (the version Cloudflare builds with; anything from
+   22.23.4 works) and the [GitHub CLI](https://cli.github.com).
+2. **Sign in to GitHub from the computer:** run `gh auth login` and choose GitHub.com, HTTPS,
+   "Authenticate Git with your GitHub credentials", and "Login with a web browser". Git then sends
+   changes under their own account. They don't need a deploy key. Deploy keys are only for a
+   computer that sends changes without anyone's GitHub sign-in.
+3. **Get the code:**
+
+   ```bash
+   gh repo clone ma-senior-pool-league/website
+   ```
+
+   ```bash
+   cd website
+   ```
+
+   ```bash
+   npm install
+   ```
+
+4. **See the site on the computer:** run `npm run dev` and open <http://localhost:4321>. It uses
+   the copy of the league data saved with the code, which may be out of date. To see the latest
+   spreadsheet data, run `npm run sync` first. That rewrites the files in `src/data/league/`; don't
+   send those changes to GitHub unless you mean to update the saved copy.
+   `git checkout src/data/league` undoes them.
+
+People who prefer buttons to typed commands can use [GitHub Desktop](https://desktop.github.com)
+for steps 2 and 3 and for sending changes.
+
+### Making a change
+
+1. Make the change, or ask the AI assistant to. It reads `CLAUDE.md` first.
+2. Run `npm run check`. It must finish with no errors.
+3. Commit the change and push it to `main` (`git add`, `git commit`, `git push`). Cloudflare builds
+   and publishes the site in about 2 minutes. Each push uses one of the plan's 500 builds a
+   month. Watch progress under the Cloudflare project's **Deployments**.
+4. If the build fails, the site stays as it was; the failed deployment's log says why. If a
+   change builds but turns out wrong, undo the commit (`git revert`) and push again. Cloudflare's
+   **Rollback** on an earlier deployment is quicker, but only lasts until the next build, and the
+   spreadsheet starts one every time it changes.
+
+### Changing the Apps Script
+
+`google/apps-script.gs` in the code is the master copy of the script inside the spreadsheet. To
+change the script, change that file first, then copy it into the sheet. Open the League Data sheet
+signed in as the league account, then **Extensions → Apps Script**. Replace everything in
+`Code.gs` with the file's contents and save. If the change needs a new kind of Google
+permission, choose `setUp` in the toolbar, click **Run**, and approve. (Running `onOpen` from the
+editor always fails; that's harmless.) Keep the two copies the same.
+
 ## Handing over to a new webmaster
 
 Do these in order, so there's never a moment when nobody can get in. The commissioner can do the
@@ -46,7 +102,7 @@ Google steps; the GitHub invitation needs the old webmaster (or another owner of
 1. **The code.** The new webmaster makes a free GitHub account, if they don't have one. Open
    [the organization's People page](https://github.com/orgs/ma-senior-pool-league/people) →
    **Invite member** → their username → role **Owner** → **Send invitation**. They accept the
-   emailed invitation.
+   emailed invitation, then follow "Getting set up on a new computer" above.
 2. **The league Google account.** Follow "When someone hands over" in GOOGLE_SETUP step 1, signed
    in as the league account. The new webmaster adds a passkey on their phone. Remove the old
    webmaster's passkey and devices. Change the password, and make the new webmaster's email the

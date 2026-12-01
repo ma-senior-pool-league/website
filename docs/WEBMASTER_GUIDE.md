@@ -104,6 +104,10 @@ instructions and About the website code. Double-click one in Drive and it opens 
 The versions in the code are the current ones. Each Drive copy says when it was made and links to
 its current version.
 
+The folder also holds **MA Senior Pool League website: a quick tour**, the illustrated tour of the
+site written for Richard. It's a Google Doc copied on December 1, 2026 from its first version on
+claude.ai. It isn't part of the code, so `npm run docs:drive` doesn't touch it; edit it in Drive.
+
 After changing a guide in the code, refresh its Drive copy:
 
 1. Run `npm run docs:drive`. It writes ready-to-upload copies into the `drive-docs` folder, with

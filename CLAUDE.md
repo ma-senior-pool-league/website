@@ -10,7 +10,9 @@ changeable from the Google Sheet. Never require a code edit for content, seasons
 Docs: [README.md](README.md), [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) (requirements, decisions,
 open questions), [docs/GOOGLE_SETUP.md](docs/GOOGLE_SETUP.md),
 [docs/COMMISSIONER_GUIDE.md](docs/COMMISSIONER_GUIDE.md), [docs/WEBMASTER_GUIDE.md](docs/WEBMASTER_GUIDE.md)
-(the webmaster role, i.e. Michael, and how to hand it over).
+(the webmaster role, i.e. Michael, and how to hand it over). Copies of the guides (the `.md` files, which open in Google
+Docs) live in the league Drive folder "Guides for running the website"; after changing a guide,
+run `npm run docs:drive` and tell the user that guide's Drive copy needs replacing.
 
 ## Commands
 

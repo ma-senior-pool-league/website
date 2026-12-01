@@ -12,7 +12,8 @@
     "build": "node scripts/sync-sheet.mjs --soft && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "sync": "node scripts/sync-sheet.mjs"
+    "sync": "node scripts/sync-sheet.mjs",
+    "docs:drive": "node scripts/export-docs.mjs"
   },
   "dependencies": {
     "astro": "^7.4.7",

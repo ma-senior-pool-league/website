@@ -19,5 +19,8 @@ Thumbs.db
 .vscode/
 .idea/
 
+# written by scripts/export-docs.mjs (copies of the guides for Google Drive)
+drive-docs/
+
 # written by scripts/sync-sheet.mjs
 src/data/league/.sync-status.json

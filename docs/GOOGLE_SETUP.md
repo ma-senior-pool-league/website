@@ -60,7 +60,9 @@ creates stays owned by that person. A league account means nothing is lost when 
 - **Create everything below while signed in as the league account** (Sheet, Form, Drive folders,
   Photos album, web host), so the league owns all of it. The one exception is GitHub (step 6).
   In Drive, make one top-level folder, **MA Senior Pool League**, and keep the League Data sheet,
-  the form and the website documents folder inside it.
+  the form and the website documents folder inside it. A **Guides for running the website** folder
+  next to them holds copies of these guides that open in Google Docs (WEBMASTER_GUIDE, "Copies in Google
+  Drive").
 - **Day to day, everyone works from their own Google account.** Share the top-level folder with
   Michael's own account as **Editor** now (step 10 adds Richard). That shares everything inside it.
   Nobody signs in to the league account except for setup and the occasional admin task.

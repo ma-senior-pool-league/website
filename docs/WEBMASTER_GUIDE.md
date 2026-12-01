@@ -33,6 +33,7 @@ computer and a free GitHub account of their own.
 | The web host | Cloudflare Pages project `ma-senior-pool-league`, in the Cloudflare account under the league's email | Signs in with the league's email |
 | The league Google account | Owns the Sheet, the form, the Drive folders, the photo album, the Apps Script, and the Cloudflare account | Their own passkey; their email is the account's recovery email |
 | Everyday access | The **MA Senior Pool League** Drive folder (Editor), the form, and the form's photo folder | Shared with their own Google account |
+| The guides | `docs/` in the code; copies that open in Google Docs in the Drive folder **Guides for running the website** (see "Copies in Google Drive") | GitHub, or the shared Drive folder |
 
 Nothing that matters exists only on the webmaster's computer. The code is on GitHub, the Apps
 Script lives in the sheet, and the deploy hook's address is in the Apps Script's **Script
@@ -93,6 +94,24 @@ signed in as the league account, then **Extensions → Apps Script**. Replace ev
 `Code.gs` with the file's contents and save. If the change needs a new kind of Google
 permission, choose `setUp` in the toolbar, click **Run**, and approve. (Running `onOpen` from the
 editor always fails; that's harmless.) Keep the two copies the same.
+
+### Copies in Google Drive
+
+So the guides are easy to find without GitHub, copies sit in the **Guides for running the
+website** folder, inside the league's **MA Senior Pool League** Drive folder: Commissioner guide,
+Webmaster guide, Google setup, Spreadsheet tabs and columns, Project plan, Score-sheet agent
+instructions and About the website code. Double-click one in Drive and it opens in Google Docs.
+The versions in the code are the current ones. Each Drive copy says when it was made and links to
+its current version.
+
+After changing a guide in the code, refresh its Drive copy:
+
+1. Run `npm run docs:drive`. It writes ready-to-upload copies into the `drive-docs` folder, with
+   the same names as in Drive.
+2. In the Drive folder, click **New → File upload** and choose the changed guides from
+   `drive-docs`.
+3. When Drive says the file already exists, leave **Replace existing file** (or **items**) chosen
+   and click **Upload**. Each copy keeps its link.
 
 ## Handing over to a new webmaster
 

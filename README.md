@@ -51,6 +51,7 @@ Then open http://localhost:4321.
 | `npm run sync` | Just the download step; fails loudly if a tab can't be read |
 | `npm run preview` | Serves the built `dist/` locally |
 | `npm run check` | TypeScript / Astro type check |
+| `npm run docs:drive` | Writes copies of the guides into `drive-docs/` for the league's Google Drive folder "Guides for running the website" |
 
 ## Data flow
 

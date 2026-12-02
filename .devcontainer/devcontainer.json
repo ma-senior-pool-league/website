@@ -1,0 +1,15 @@
+// Settings for GitHub Codespaces: the code ready to work on in a web browser
+// (docs/WEBMASTER_GUIDE.md, "In a web browser, with nothing to install").
+// Keep Node at the version Cloudflare builds with (its NODE_VERSION setting, now 24).
+{
+  "name": "MA Senior Pool League website",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "postCreateCommand": "npm install",
+  "forwardPorts": [4321],
+  "portsAttributes": {
+    "4321": { "label": "Website (npm run dev)", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "vscode": { "extensions": ["astro-build.astro-vscode"] }
+  }
+}

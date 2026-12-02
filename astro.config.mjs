@@ -9,4 +9,8 @@ export default defineConfig({
   build: {
     format: 'directory',
   },
+  // Lets `npm run dev` answer on GitHub Codespaces' forwarded address (.devcontainer/).
+  server: {
+    allowedHosts: ['.app.github.dev'],
+  },
 });

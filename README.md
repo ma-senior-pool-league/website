@@ -21,7 +21,7 @@ for.
 | [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) | Requirements, decisions, data issues, questions for Richard |
 | [docs/GOOGLE_SETUP.md](docs/GOOGLE_SETUP.md) | One-time setup: league Google account, Sheet, Form, hosting, automatic updates |
 | [docs/COMMISSIONER_GUIDE.md](docs/COMMISSIONER_GUIDE.md) | Plain-language guide for the commissioner |
-| [docs/WEBMASTER_GUIDE.md](docs/WEBMASTER_GUIDE.md) | What the webmaster looks after, getting set up on a new computer, making changes, and handing the role (and score-sheet reading) to someone else |
+| [docs/WEBMASTER_GUIDE.md](docs/WEBMASTER_GUIDE.md) | What the webmaster looks after, working on the code (on a computer or in a web browser), making changes, and handing the role (and score-sheet reading) to someone else |
 | [docs/SCORE_SHEET_AGENT.md](docs/SCORE_SHEET_AGENT.md) | Instructions for a volunteer's AI agent that reads score sheets (published at `/score-sheet-agent/`) |
 | [src/data/league/README.md](src/data/league/README.md) | Every tab and column |
 
@@ -43,6 +43,10 @@ npm run dev
 ```
 
 Then open http://localhost:4321.
+
+Or work in a web browser with nothing to install: on GitHub, **Code → Codespaces → Create
+codespace on main** sets everything up (`.devcontainer/`), and `npm run dev` opens the site in a
+new tab.
 
 | Command | What it does |
 | --- | --- |

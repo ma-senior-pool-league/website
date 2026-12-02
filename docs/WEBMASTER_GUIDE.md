@@ -21,8 +21,9 @@ its own (see the end of this guide).
 | When asked | Help the commissioner with anything beyond the spreadsheet |
 
 A webmaster doesn't need to be a programmer. An AI coding assistant can make most changes; the
-repository's `CLAUDE.md` briefs it on how the site works and what not to break. They need a
-computer and a free GitHub account of their own.
+repository's `CLAUDE.md` briefs it on how the site works and what not to break. They need a free
+GitHub account of their own. A computer set up for the code is optional: everything can be done in
+a web browser (see "Working on the code").
 
 ## What the webmaster holds
 
@@ -39,10 +40,15 @@ Nothing that matters exists only on the webmaster's computer. The code is on Git
 Script lives in the sheet, and the deploy hook's address is in the Apps Script's **Script
 properties** (`DEPLOY_HOOK_URL`) and in Cloudflare.
 
-## Getting set up on a new computer
+## Working on the code
 
-A new webmaster does this once, after accepting the GitHub invitation (step 1 of the hand-over
-below). An AI coding assistant can type these commands for them.
+A new webmaster sets this up once, after accepting the GitHub invitation (step 1 of the hand-over
+below). There are two ways: a computer set up for the code, or a web browser with nothing to
+install. Either way, changes go to the same place on GitHub and Cloudflare publishes them.
+
+### On a computer of their own
+
+Any Windows, Mac or Linux computer works. An AI coding assistant can type these commands for them.
 
 1. **Install three free tools:** [Git](https://git-scm.com/downloads),
    [Node.js](https://nodejs.org) version 24 (the version Cloudflare builds with; anything from
@@ -74,7 +80,33 @@ below). An AI coding assistant can type these commands for them.
 People who prefer buttons to typed commands can use [GitHub Desktop](https://desktop.github.com)
 for steps 2 and 3 and for sending changes.
 
+### In a web browser, with nothing to install
+
+- **A cloud AI coding assistant.** Some AI coding assistants work on a GitHub repository from
+  their own servers, for example Claude Code on the web (claude.ai/code), which needs a paid
+  Claude plan. Connect it to your GitHub account once, choose the `ma-senior-pool-league/website`
+  repository, describe the change in plain words, and ask it to open a pull request. It reads
+  `CLAUDE.md` and runs the check itself. Open the pull request on GitHub, look over **Files
+  changed**, then click **Merge pull request** and **Confirm merge**. Cloudflare publishes the
+  change in about 2 minutes.
+- **GitHub Codespaces**, the whole setup in a browser tab. On the
+  [repository page](https://github.com/ma-senior-pool-league/website), click **Code →
+  Codespaces → Create codespace on main**. The first time takes a few minutes while it installs
+  the right Node version and runs `npm install` (its settings are in `.devcontainer/`). After
+  that, every command in this guide works in the **Terminal** at the bottom of the page, and
+  `npm run dev` opens the site in a new tab. Send changes with `git add`, `git commit` and
+  `git push`, or from the **Source Control** panel on the left. Codespaces are free within a
+  monthly allowance on your own GitHub account, which is plenty for occasional changes. A
+  codespace stops itself after 30 minutes without use, and GitHub deletes one left unused for 30
+  days. Reopen yours from <https://github.com/codespaces>.
+- **GitHub's own editor**, for a small text fix. Open the file on the repository page, click the
+  pencil (**Edit this file**), make the change, click **Commit changes…** and leave **Commit
+  directly to the main branch** chosen. Nothing checks the change first: if the build fails, the
+  site stays as it was, so look at the Cloudflare project's **Deployments** a few minutes later.
+
 ### Making a change
+
+On a computer of their own or in a codespace:
 
 1. Make the change, or ask the AI assistant to. It reads `CLAUDE.md` first.
 2. Run `npm run check`. It must finish with no errors.
@@ -113,7 +145,8 @@ After changing a guide in the code, refresh its Drive copy:
 1. Run `npm run docs:drive`. It writes ready-to-upload copies into the `drive-docs` folder, with
    the same names as in Drive.
 2. In the Drive folder, click **New → File upload** and choose the changed guides from
-   `drive-docs`.
+   `drive-docs`. (In a codespace, first right-click each changed file in `drive-docs` and choose
+   **Download**.)
 3. When Drive says the file already exists, leave **Replace existing file** (or **items**) chosen
    and click **Upload**. Each copy keeps its link.
 
@@ -125,7 +158,7 @@ Google steps; the GitHub invitation needs the old webmaster (or another owner of
 1. **The code.** The new webmaster makes a free GitHub account, if they don't have one. Open
    [the organization's People page](https://github.com/orgs/ma-senior-pool-league/people) →
    **Invite member** → their username → role **Owner** → **Send invitation**. They accept the
-   emailed invitation, then follow "Getting set up on a new computer" above.
+   emailed invitation, then choose a way of working from "Working on the code" above.
 2. **The league Google account.** Follow "When someone hands over" in GOOGLE_SETUP step 1, signed
    in as the league account. The new webmaster adds a passkey on their phone. Remove the old
    webmaster's passkey and devices. Change the password, and make the new webmaster's email the

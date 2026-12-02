@@ -99,3 +99,6 @@ run `npm run docs:drive` and tell the user that guide's Drive copy needs replaci
 - Run Node commands from the repo root: `getLeague()` resolves data via `process.cwd()`.
 - Google takes up to ~5 minutes to refresh a published tab, which is why the Apps Script delays rebuilds.
 - `@astrojs/check` needs TypeScript 5 or 6 (TS 7 is not yet supported) — keep `typescript` at `^6`.
+- `.devcontainer/devcontainer.json` sets up GitHub Codespaces (browser-only webmasters). Keep its
+  Node version in step with Cloudflare's `NODE_VERSION` (24). `server.allowedHosts` in
+  `astro.config.mjs` lets `npm run dev` answer on Codespaces' forwarded `*.app.github.dev` address.
